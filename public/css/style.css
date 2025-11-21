@@ -1,0 +1,2044 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #1A1A1A;
+  display: flex;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== OVERLAY ===== */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  display: none;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 260px;
+  background-color: #FFFFFF;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  border-right: 1px solid #F0F0F0;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.sidebar .logo .icon {
+  font-size: 1.8rem;
+  color: #D4AF37;
+}
+
+.sidebar .logo h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.sidebar nav h3 {
+  font-size: 0.85rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav .nav-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  color: #1A1A1A;
+}
+
+.sidebar nav .nav-item:hover,
+.sidebar nav .nav-item.active {
+  background-color: #FFF8E1;
+  color: #D4AF37;
+}
+
+.sidebar nav .nav-item span {
+  font-size: 1.1rem;
+  color: #D4AF37;
+}
+
+
+/* ===== HEADER & HAMBURGER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%; /* Lebar penuh relatif terhadap .main-content */
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #1A1A1A;
+  cursor: pointer;
+  display: none;
+}
+
+header h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+/* ===== SEARCH BOX — RESPONSIF & RAPI ===== */
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #F9F9F9;
+  border-radius: 10px;
+  padding: 6px 12px;
+  width: 280px;
+  transition: box-shadow 0.2s ease;
+  border: 1px solid #EEE;
+}
+
+.search-box:hover,
+.search-box:focus-within {
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 6px 8px;
+  color: #1A1A1A;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #999;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: color 0.2s;
+}
+
+.search-box button:hover {
+  color: #D4AF37;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    padding-left: 0;
+    height: 100vh;
+  }
+
+  .main-content.sidebar-open {
+    padding-left: 260px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: #fff;
+    border-bottom: 1px solid #F0F0F0;
+    width: 100%;
+  }
+
+  /* Hamburger Button - KIRI */
+  .hamburger-btn {
+    order: 1;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #1A1A1A;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+  }
+
+  .hamburger-btn:hover {
+    background-color: #f5f5f5;
+  }
+
+  /* Page Title - DI TENGAH (opsional, bisa disembunyikan) */
+  #pageTitle {
+    order: 2;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+    display: none; /* Sembunyikan jika ingin lebih bersih */
+  }
+
+  /* SEARCH BOX - DI TENGAH */
+  .search-box {
+    order: 3;
+    display: flex;
+    align-items: center;
+    background-color: #F9F9F9;
+    border-radius: 10px;
+    padding: 6px 12px;
+    width: 100%;
+    max-width: 300px;
+    transition: box-shadow 0.2s ease;
+    border: 1px solid #EEE;
+    margin: 0 8px;
+  }
+
+  .search-box:hover,
+  .search-box:focus-within {
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  }
+
+  .search-box input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 6px 8px;
+    color: #1A1A1A;
+    font-size: 0.95rem;
+    min-width: 0;
+  }
+
+  .search-box input::placeholder {
+    color: #999;
+  }
+
+  .search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #999;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: color 0.2s;
+  }
+
+  .search-box button:hover {
+    color: #D4AF37;
+  }
+
+  /* AUTH CONTAINER - DI KANAN */
+  .auth-container {
+    order: 4;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    z-index: 1000;
+  }
+
+  .sign-in-btn {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    min-height: 36px;
+  }
+
+  .sign-in-btn i {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  .sign-in-btn:hover {
+    border-color: #d4af37;
+    color: #000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .profile-icon {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .profile-icon:hover {
+    border-color: #d4af37;
+    color: #000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Dropdown Menu - Di bawah ikon profil */
+  .dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 8px;
+    background-color: #fff;
+    color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e5e5e5;
+    width: 160px;
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dropdown-menu .menu-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease;
+    font-size: 13px;
+  }
+
+  .dropdown-menu .menu-item:hover {
+    background-color: #f7f7f7;
+  }
+
+  .dropdown-menu .signout {
+    color: #d9534f;
+    font-weight: 500;
+  }
+
+  .dropdown-menu .signout:hover {
+    background-color: #fbeaea;
+    color: #b52b27;
+  }
+
+  .dropdown-menu .user-info {
+    padding: 10px 14px;
+    font-weight: 600;
+    color: #1A1A1A;
+    border-bottom: 1px solid #eee;
+    background-color: #fafafa;
+    font-size: 13px;
+  }
+}
+
+/* ===== MOBILE LEBIH KECIL (iPhone SE, dll) ===== */
+@media (max-width: 480px) {
+  header {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .hamburger-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+
+  .search-box {
+    max-width: 240px;
+    padding: 5px 10px;
+  }
+
+  .search-box input {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+
+  .search-box button {
+    width: 30px;
+    height: 30px;
+    font-size: 1.1rem;
+  }
+
+  .sign-in-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .sign-in-btn i {
+    font-size: 0.9rem;
+  }
+
+  .profile-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+
+  .dropdown-menu {
+    width: 150px;
+    right: -4px;
+    font-size: 12px;
+  }
+
+  .dropdown-menu .menu-item {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .dropdown-menu .user-info {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  padding-left: 260px;
+  transition: padding-left 0.3s ease;
+  overflow-y: auto;
+  height: 100vh;
+  position: relative;
+}
+
+.main-content.sidebar-open {
+  padding-left: 0;
+}
+
+/* Page Container */
+.page {
+  display: none;
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 100px);
+}
+
+.page.active {
+  display: block;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.filters button {
+  padding: 8px 14px;
+  border: 1px solid #EEE;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.filters button:hover,
+.filters button.active {
+  background-color: #D4AF37;
+  color: #FFFFFF;
+  border-color: #D4AF37;
+}
+/* ===== FILTERS SCROLLABLE HORIZONTAL ===== */
+.filters-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  padding: 0 4px;
+  margin-bottom: 0; /* override */
+}
+
+.filters::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.scroll-btn {
+  background: #FFFFFF;
+  border: 1px solid #EEE;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #1A1A1A;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.scroll-btn:hover {
+  background: #F0F0F0;
+  color: #D4AF37;
+  border-color: #D4AF37;
+}
+
+.scroll-btn.hidden {
+  opacity: 0.3;
+  pointer-events: none;
+}
+/* Destinations Grid */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  border: 1px solid #F0F0F0;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border-color: #D4AF37;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 0.75rem 1rem 0.25rem;
+  font-size: 1.1rem;
+  color: #1A1A1A;
+}
+
+.card p {
+  margin: 0 1rem 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #FFFFFF;
+  border: 1px solid #EEE;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  transition: all 0.2s;
+}
+
+.fav-btn:hover {
+  color: #D4AF37;
+  border-color: #D4AF37;
+}
+
+.fav-btn.liked {
+  background: #D4AF37;
+  color: #FFFFFF;
+  border-color: #D4AF37;
+}
+
+/* Favorites Page */
+.favorites-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.favorite-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid #F0F0F0;
+}
+
+.favorite-card:hover {
+  background-color: #FFF8E1;
+  border-color: #D4AF37;
+}
+
+.favorite-card img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.favorite-card h3 {
+  font-size: 1rem;
+  color: #1A1A1A;
+  flex: 1;
+}
+
+.favorite-card button {
+  background: none;
+  border: none;
+  color: #D4AF37;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+#noFavorites {
+  text-align: center;
+  color: #888;
+  font-size: 1rem;
+  padding: 2rem;
+}
+
+/* Gaya untuk pesan "No results" */
+.no-results {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin: 2rem auto;
+  width: 100%;
+}
+
+/* ===== POPUP ===== */
+#popup.hidden {
+  display: none;
+}
+
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.popup-content {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  animation: popupFade 0.3s ease;
+  display: flex;
+  gap: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding-right: 2rem;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tombol Close (X) */
+#closePopup {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  z-index: 10;
+  background: #F0F0F0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+#closePopup:hover {
+  background: #D4AF37;
+  color: white;
+}
+
+/* Gambar di kiri */
+.popup-content img {
+  width: 180px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Konten di kanan */
+.popup-detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: 400px;
+  padding-right: 5px;
+}
+
+.popup-detail-content h2 {
+  font-size: 1.3rem;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+.popup-detail-content p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.location-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #D4AF37;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.location-link:hover {
+  text-decoration: underline;
+}
+
+.toggle-fav-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #D4AF37;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.toggle-fav-btn:hover {
+  background: #c19e2f;
+}
+
+/* Section "Things to do" & "Similar" */
+.section-title {
+  font-size: 1rem;
+  color: #1A1A1A;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #EEE;
+  padding-bottom: 5px;
+}
+
+.section-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section-list li {
+  padding: 8px 12px;
+  background-color: #FFF8E1;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #1A1A1A;
+  border-left: 3px solid #D4AF37;
+}
+
+.section-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== POPUP — MOBILE ===== */
+@media (max-width: 600px) {
+  #popup {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 90vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    background: #fff;
+    margin: auto;
+    box-sizing: border-box;
+  }
+
+  .popup-content img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .popup-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0; /* hilangkan padding berlebih */
+    margin: 0;
+    overflow-y: visible;
+    max-height: none;
+    box-sizing: border-box;
+  }
+
+  .popup-detail-content h2 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .popup-detail-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.5rem 0 0 0;
+    color: #666;
+  }
+
+  .location-link {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    color: #D4AF37;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .location-link:hover {
+    text-decoration: underline;
+  }
+
+  .toggle-fav-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+    font-weight: 600;
+    background: #D4AF37;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    transition: all 0.2s ease;
+  }
+
+  .toggle-fav-btn:hover {
+    background: #c19e2f;
+    transform: scale(1.05);
+  }
+
+  /* Section "Things to do" */
+  .section-title {
+    font-size: 0.95rem;
+    margin-top: 1.2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #EEE;
+    padding-bottom: 5px;
+    font-weight: 600;
+    color: #1A1A1A;
+  }
+
+  .section-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .section-list li {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    background-color: #FFF8E1;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    border-left: 3px solid #D4AF37;
+    line-height: 1.4;
+    color: #1A1A1A;
+    word-break: break-word;
+  }
+
+  .section-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Similar Destinations — Scroll Horizontal */
+  .similar-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-top: 10px;
+    padding: 6px 0 12px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .similar-card {
+    flex: 0 0 120px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    scroll-snap-align: start;
+    border: 1px solid #F0F0F0;
+  }
+
+  .similar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .similar-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .similar-card h4 {
+    font-size: 0.8rem;
+    color: #1A1A1A;
+    margin-top: 6px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+  }
+
+  /* Close Button */
+  #closePopup {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    background: #F0F0F0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    z-index: 10;
+  }
+
+  #closePopup:hover {
+    background: #D4AF37;
+    color: white;
+  }
+}
+
+/* ===== SIMILAR DESTINATIONS ===== */
+.similar-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 8px 0 12px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.similar-card {
+  flex: 0 0 130px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  scroll-snap-align: start;
+  border: 1px solid #F0F0F0;
+}
+
+.similar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #D4AF37;
+}
+
+.similar-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.similar-card h4 {
+  font-size: 0.85rem;
+  color: #1A1A1A;
+  margin-top: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    padding-left: 0;
+  }
+
+  .main-content.sidebar-open {
+    padding-left: 260px;
+  }
+
+  .page {
+    padding: 1rem;
+  }
+
+  .destinations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .card img {
+    height: 140px;
+  }
+
+  .fav-btn {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 240px;
+  }
+
+  .main-content.sidebar-open {
+    padding-left: 240px;
+  }
+
+  .destinations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .card img {
+    height: 120px;
+  }
+
+  .similar-card {
+    flex: 0 0 110px;
+  }
+
+  .similar-card img {
+    height: 70px;
+  }
+
+  .popup-content {
+    width: 90%;
+    padding: 1rem;
+  }
+
+  .filters button {
+    font-size: 0.8rem;
+    padding: 5px 9px;
+  }
+}
+
+/* ===== CONFIRM POPUP ===== */
+#confirmPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+  padding: 1rem;
+}
+
+#confirmPopup .popup-content {
+  animation: popupFade 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 16px;
+  position: relative;
+  max-width: 400px;
+  width: 90%;
+  padding: 20px;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#confirmPopup .popup-content button {
+  transition: background 0.2s;
+  font-size: 0.95rem;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#confirmPopup .popup-content #confirmBtn:hover {
+  background: #c19e2f;
+}
+
+#confirmPopup .popup-content #cancelBtn:hover {
+  background: #E0E0E0;
+}
+
+/* ===== TOMBOL HAPUS FAVORIT — DESAIN IKON SAMPAH MODERN ===== */
+.favorite-card .remove-fav {
+  background: #F0F0F0;
+  color: #FF595E;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-card .remove-fav:hover {
+  background: #E0E0E0 ;
+  color: white;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .favorite-card .remove-fav {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}
+
+/* --- User Comments --- */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.comment-form input,
+.comment-form textarea {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+.comment-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.comment-form button {
+  padding: 8px 16px;
+  background-color: #D4AF37;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.comment-form button:hover {
+  background-color: #b8962d;
+}
+
+.comments-list-horizontal {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #888 #f9f9f9;
+  margin-bottom: 12px;
+}
+
+.comments-list-horizontal::-webkit-scrollbar {
+  height: 6px;
+}
+
+.comments-list-horizontal::-webkit-scrollbar-thumb {
+  background-color: #D4AF37;
+  border-radius: 6px;
+}
+
+.comments-list-horizontal::-webkit-scrollbar-track {
+  background: #f9f9f9;
+}
+
+.comment-item-horizontal {
+  width: 100%;
+  max-width: 350px;
+  background-color: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #D4AF37;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+@media (max-width: 768px) {
+  .comment-item-horizontal {
+    max-width: 100%;
+    margin: 8px 0;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .comment-item-horizontal {
+    border-left-width: 3px;
+    border-radius: 6px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+}
+
+
+.comment-header-horizontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.comment-user-horizontal {
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.comment-date-horizontal {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.comment-text-horizontal {
+  margin: 0;
+  line-height: 1.5;
+  color: #333;
+  word-wrap: break-word;
+}
+
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  color: #333;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Auth container */
+.auth-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+  z-index: 1000;
+}
+
+.sign-in-btn {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.sign-in-btn i {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Efek hover */
+.sign-in-btn:hover {
+  border-color: #d4af37;
+  color: #000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Ikon profil (saat login) */
+.profile-icon {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-icon:hover {
+  border-color: #d4af37;
+  color: #000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Avatar di dalam profile icon */
+#profileAvatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f0f0f0; /* fallback jika gambar gagal load */
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Dropdown menu profil */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e5e5;
+  width: 180px;
+  z-index: 999;
+}
+
+/* Item dalam dropdown */
+.dropdown-menu .menu-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-menu .menu-item:hover {
+  background-color: #f7f7f7;
+}
+
+/* Tombol Sign Out */
+.dropdown-menu .signout {
+  color: #d9534f;
+  font-weight: 500;
+}
+
+/* Hover Sign Out */
+.dropdown-menu .signout:hover {
+  background-color: #fbeaea;
+  color: #b52b27;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 600px) {
+  .auth-container {
+    margin-left: 5px;
+  }
+
+  .sign-in-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .profile-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+
+  .dropdown-menu {
+    right: 0;
+    top: 40px;
+    width: 160px;
+  }
+}
+
+.dropdown-menu .user-info {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+  border-bottom: 1px solid #eee;
+  background-color: #fafafa;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Transisi halaman */
+.page {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.page.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+.comment-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+.comment-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.comment-actions button:hover {
+  background: #f0f0f0;
+}
+
+/* ===== CUSTOM MODAL FOR EDIT & DELETE COMMENT ===== */
+.comment-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.comment-modal .modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: popupFade 0.3s ease;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.comment-modal h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.comment-modal p {
+  margin: 0 0 16px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.comment-modal input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.comment-modal .btn-group {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.comment-modal .btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.comment-modal .btn-primary {
+  background: #D4AF37;
+  color: white;
+  flex: 1;
+}
+
+.comment-modal .btn-primary:hover {
+  background: #c19e2f;
+}
+
+.comment-modal .btn-secondary {
+  background: #F0F0F0;
+  color: #1A1A1A;
+  flex: 1;
+}
+
+.comment-modal .btn-secondary:hover {
+  background: #E0E0E0;
+}
+
+/* ===== EDIT COMMENT IN PLACE ===== */
+.edit-comment-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 8px;
+}
+
+.edit-comment-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-comment-controls .btn {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background: #D4AF37;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #c19e2f;
+}
+
+.btn-secondary {
+  background: #F0F0F0;
+  color: #1A1A1A;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #E0E0E0;
+}
+
+/* ===== DELETE MODAL ===== */
+.comment-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.comment-modal .modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.comment-modal h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.comment-modal p {
+  margin: 0 0 16px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.comment-modal .btn-group {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.comment-modal .btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+.comment-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.comment-actions button:hover {
+  background: #f0f0f0;
+}
+
+/* Styling untuk komentar */
+.comment-item-horizontal {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.comment-item-horizontal:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transform: translateY(-2px);
+}
+
+.comment-item-horizontal.my-comment {
+  border-left: 4px solid #D4AF37; /* Emas untuk komentar sendiri */
+  background: #FFF9E6; /* Latar belakang lembut */
+}
+
+.comment-item-horizontal.other-comment {
+  border-left: 4px solid #6CB5F9; /* Biru muda untuk komentar orang lain */
+  background: #F0F8FF; /* Latar belakang biru muda */
+}
+
+.comment-header-horizontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.comment-header-horizontal.my-comment {
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+.comment-header-horizontal.other-comment {
+  color: #6CB5F9;
+  font-weight: 600;
+}
+
+.comment-user-horizontal {
+  font-weight: 600;
+  color: inherit;
+}
+
+.comment-date-horizontal {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.comment-text-horizontal {
+  margin: 8px 0 12px;
+  line-height: 1.5;
+  color: #333;
+  word-wrap: break-word;
+}
+
+.comment-actions-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Styling Komentar — Gaya Gambar */
+
+.comment-item-horizontal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.comment-header-horizontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.comment-header-horizontal.my-comment .comment-user-horizontal {
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+.comment-header-horizontal.other-comment .comment-user-horizontal {
+  color: #6CB5F9;
+  font-weight: 600;
+}
+
+.comment-user-horizontal {
+  font-weight: 600;
+}
+
+.comment-date-horizontal {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.comment-text-horizontal {
+  margin: 8px 0 12px;
+  line-height: 1.5;
+  color: #333;
+  word-wrap: break-word;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.comment-actions button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: transparent;
+  color: #888;
+  transition: all 0.2s ease;
+}
+
+.comment-actions button:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.comment-actions button.edit-comment-btn {
+  color: #6CB5F9;
+}
+
+.comment-actions button.delete-comment-btn {
+  color: #ff6b6b;
+}
+
+.comment-actions button.edit-comment-btn:hover {
+  background: #e0f0ff;
+  color: #6CB5F9;
+}
+
+.comment-actions button.delete-comment-btn:hover {
+  background: #ffe0e0;
+  color: #ff6b6b;
+}
+
+/* Styling Ikon SVG */
+.sidebar svg,
+.search-box svg,
+.sign-in-btn svg,
+.dropdown-menu svg {
+  vertical-align: middle;
+}
+
+.sidebar .nav-item span {
+  display: inline-flex;
+  margin-right: 8px;
+}
+
+.search-box button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.sign-in-btn svg {
+  margin-right: 6px;
+}
+
+.dropdown-menu .menu-item span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Styling Ikon Edit & Delete di Komentar */
+.comment-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.comment-actions button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.comment-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.edit-comment-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.delete-comment-btn:hover {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.comment-actions svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.comment-actions button {
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

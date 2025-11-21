@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Comments - Travia</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fafafa;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      padding-top: 60px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      transform: scale(1.05);
+    }
+
+    .back-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: #D4AF37;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .comment-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border: 1px solid #f0f0f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .comment-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+
+    .destination-title {
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: #1a1a1a;
+      max-width: 70%;
+      word-break: break-word;
+    }
+
+    .comment-date {
+      font-size: 0.85rem;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    .comment-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 16px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 70px;
+    }
+
+    .btn-edit {
+      background: #D4AF37;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #c19e2f;
+    }
+
+    .btn-delete {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #c0392b;
+    }
+
+    .no-comments {
+      text-align: center;
+      padding: 50px 20px;
+      color: #777;
+    }
+
+    .no-comments p {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 50px 20px;
+      color: #1a1a1a;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #D4AF37;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal Edit */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 {
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      resize: vertical;
+      min-height: 100px;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    .modal-buttons .btn {
+      padding: 10px 20px;
+      min-width: auto;
+    }
+
+    .btn-cancel {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    .btn-cancel:hover {
+      background: #e0e0e0;
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      .comment-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .destination-title {
+        max-width: 100%;
+      }
+
+      .comment-date {
+        white-space: normal;
+        font-size: 0.8rem;
+      }
+
+      .btn {
+        padding: 7px 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+        </svg>
+      </button>
+      <h1>My Comments</h1>
+    </div>
+
+    <div id="commentsContainer">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading your comments...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h2>Edit Comment</h2>
+      <textarea id="editCommentText" placeholder="Edit your comment..."></textarea>
+      <div class="modal-buttons">
+        <button id="cancelEditBtn" class="btn btn-cancel">Cancel</button>
+        <button id="saveEditBtn" class="btn btn-edit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebaseConfig.js"></script>
+  <script type="module" src="js/my-comments.js"></script>
+</body>
+</html>
